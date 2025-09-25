@@ -411,7 +411,7 @@ import iconwater from "~/assets/icons/water.svg";
 import icondonats from "~/assets/icons/donats.svg";
 import iconwhiteDonats from "~/assets/icons/whiteDonats.svg";
 import iconchees from "~/assets/icons/chees.svg";
-import iconchocolate from "~/assets/icons/chocolate.svg";
+import iconchocolate from "~/assets/icons/Chocolate.svg";
 import iconapple from "~/assets/icons/apple.svg";
 import employee2 from "~/assets/img/employee 3.svg";
 import section3 from "~/assets/img/section 3.svg";
