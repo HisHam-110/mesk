@@ -1,7 +1,7 @@
 <template>
   <header>
     <nav
-      class="fixed top-0 w-full z-10 flex justify-between items-center px-5 min-[768px]:px-24 min-[768px]:py-4 py-5 bg-[#FFFCF6]"
+      class="fixed top-0 w-full z-10 flex justify-between items-center px-5 min-[768px]:px-24 min-[768px]:py-4 py-5 bg-white"
     >
       <button
         class="block min-[768px]:hidden order-1 lg:order-2 transition-transform duration-300"
@@ -59,7 +59,7 @@
         </button>
         <NuxtLink
           :to="localePath('/')"
-          class="w-28 min-[768px]:w-35 py-2 px-4 text-xs h-12 flex items-center justify-center text-white cursor-pointer rounded-lg bg-gradient-to-r from-[#4C9939] to-[#245A17]"
+          class="w-28 min-[768px]:w-35 py-2 px-4 text-sm h-12 flex items-center justify-center text-white cursor-pointer rounded-lg bg-gradient-to-r from-[#4C9939] to-[#245A17]"
         >
           {{ $t("contact") }}
         </NuxtLink>
@@ -109,7 +109,7 @@
           <NuxtLink
             :to="localePath('/')"
             @click="isOpen = false"
-            class="w-28 min-[768px]:w-35 py-2 px-4 text-xs h-12 flex items-center justify-center text-white cursor-pointer rounded-lg bg-gradient-to-br from-[#015B5B] via-[#015B5B] to-[#009A9A]"
+            class="w-28 min-[768px]:w-35 py-2 px-4 text-sm h-12 flex items-center justify-center text-white cursor-pointer rounded-lg bg-gradient-to-r from-[#4C9939] to-[#245A17]"
           >
             {{ $t("contact") }}
           </NuxtLink>
@@ -120,7 +120,7 @@
   <main>
     <NuxtPage />
   </main>
-  <footer class="bg-gradient-to-r from-[#4C9939] to-[#245A17]">
+  <footer class="bg-gradient-to-b from-[#4C9939] to-[#245A17]">
     <div class="min-[786px]:w-full justify-center flex flex-col items-center">
       <div
         class="flex flex-col items-center justify-center border-b border-b-white min-[786px]:w-10/12 py-10 text-center"
@@ -130,14 +130,14 @@
         </h1>
         <div class="flex justify-center min-[390px]:gap-4 gap-2 mb-4">
           <button
-            class="w-44 flex justify-center gap-2.5 max-[390px]:w-38 h-14 py-2 px-4 cursor-pointer text-sm text-[#015B5B] rounded-lg bg-[#F5F5F5]"
+            class="w-44 flex justify-center gap-2.5 max-[390px]:w-38 h-14 py-2 px-4 cursor-pointer text-sm text-[#1F3E17] rounded-lg bg-white"
           >
             <img
               :src="iconGooglePlay"
               class="w-8 h-8 mt-1"
               alt="goolgle play icon"
             />
-            <p class="text-[10px] text-[#58B242] text-start">
+            <p class="text-[10px] text-start">
               {{ $t("getApp") }}<br />
               <span class="text-base max-[390px]:text-[12px] font-bold"
                 >Google Play</span
@@ -145,10 +145,10 @@
             </p>
           </button>
           <button
-            class="w-44 flex justify-center gap-2 max-[390px]:w-38 h-14 py-2 text-sm cursor-pointer text-[#015B5B] rounded-lg bg-[#F5F5F5]"
+            class="w-44 flex justify-center gap-2 max-[390px]:w-38 h-14 py-2 text-sm cursor-pointer text-[#1F3E17] rounded-lg bg-white"
           >
-            <img :src="iconAppstore" class="w-9 h-9" alt="App store icon" />
-            <p class="text-[10px] text-[#58B242] text-start">
+            <img :src="iconAppstoreblack" class="w-8 h-8" alt="App store icon" />
+            <p class="text-[10px] text-start">
               {{ $t("getApp") }}<br />
               <span class="text-base max-[390px]:text-[12px] font-bold"
                 >App Store</span
@@ -250,7 +250,8 @@ import toggle from "~/assets/icons/toggle.svg";
 import saudiFlag from "~/assets/icons/saudiflag.svg";
 import englishFlag from "~/assets/icons/usa.svg";
 import iconGooglePlay from "~/assets/icons/googleplay.svg";
-import iconAppstore from "~/assets/icons/appstore.svg";
+import iconAppstoreblack from "~/assets/icons/appstoreblack.png";
+
 import iconWhatsapp from "~/assets/icons/whatsapp.svg";
 import iconFacebook from "~/assets/icons/facebook.svg";
 import iconInstagram from "~/assets/icons/instagram.svg";
@@ -283,7 +284,7 @@ useHead({
 </script>
 <style>
 main {
-  background-color: #fffcf6;
+  background-color: #ffffff ;
   padding-top: 80px;
 }
 * {

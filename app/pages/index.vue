@@ -1,29 +1,17 @@
 <template>
   <section>
     <div
-      class="px-5 grid min-[768px]:grid-cols-12 grid-cols-1 min-[768px]:gap-4 min-[768px]:grid-col-reverse gap-2 bg-gradient-to-r from-[#4C9939] to-[#245A17]"
+      class="min-[768px]:p-15 p-5 flex items-center justify-between min-[768px]:flex-row flex-col-reverse gap-20 bg-gradient-to-b from-[#4C9939] to-[#245A17]"
     >
-      <div class="col-span-3 min-[768px]:order-1 order-2">
-        <div
-          class=" flex flex-col justify-between items-end min-[768px]:gap-30 gap-5"
-        >
-          <div class="flex py-5 items-start flex-col justify-between">
-            <h1 class="text-3xl text-white text-center font-bold mb-2">
-              "{{ $t("logo") }}"
-            </h1>
-            <p class="text-white min-[768px]:text-start text-justify">
-              {{ $t("sectionparagraph") }}
-            </p>
-          </div>
-          <div class="min-[768px]:block hidden">
-            <img :src="locale === 'ar' ? products : productseng" alt="products" />
-          </div>
-        </div>
-      </div>
       <div
-        class="col-span-6 min-[768px]:order-2 order-1 pb-5 flex justify-between flex-col items-center gap-5"
+        class="flex min-[768px]:w-1/2 px-8 py-5 items-start flex-col gap-8 justify-between"
       >
-        <img :src="phone" class="w-full h-full" alt="" />
+        <h1 class="text-3xl text-white text-center font-regular">
+          "{{ $t("logo") }}"
+        </h1>
+        <p class="text-white text-justify">
+          {{ $t("sectionparagraph") }}
+        </p>
         <div class="flex gap-4">
           <button
             class="w-44 flex justify-center gap-2.5 max-[390px]:w-38 h-14 py-2 px-4 cursor-pointer text-sm text-[#015B5B] rounded-lg bg-[#F5F5F5]"
@@ -33,7 +21,7 @@
               class="w-8 h-8 mt-1"
               alt="goolgle play icon"
             />
-            <p class="text-[10px] text-[#58B242] text-start">
+            <p class="text-[10px] text-[#1F3E17] text-start">
               {{ $t("getApp") }}<br />
               <span class="text-base max-[390px]:text-[12px] font-bold"
                 >Google Play</span
@@ -43,8 +31,12 @@
           <button
             class="w-44 flex justify-center gap-2 max-[390px]:w-38 h-14 py-2 text-sm cursor-pointer text-[#015B5B] rounded-lg bg-[#F5F5F5]"
           >
-            <img :src="iconAppstore" class="w-9 h-9" alt="App store icon" />
-            <p class="text-[10px] text-[#58B242] text-start">
+            <img
+              :src="iconAppstoreblack"
+              class="w-8 h-8"
+              alt="App store icon"
+            />
+            <p class="text-[10px] text-[#1F3E17] text-start">
               {{ $t("getApp") }}<br />
               <span class="text-base max-[390px]:text-[12px] font-bold"
                 >App Store</span
@@ -53,17 +45,15 @@
           </button>
         </div>
       </div>
-      <div class="col-span-3 order-3 flex items-end">
-        <div class="min-[768px]:block hidden w-full">
-          <img :src="locale === 'ar' ? employee : employeeeng" alt="products" />
-        </div>
+      <div class="min-[768px]:w-1/2">
+        <img :src="phone" class="w-full h-full" alt="" />
       </div>
     </div>
   </section>
   <section>
     <div
       id="categories"
-      class="py-10 px-5  grid min-[768px]:grid-cols-10 grid-cols-1 min-[768px]:gap-4 gap-2 bg-[#FFFDF6] items-center relative"
+      class="py-15 min-[768px]:px-15 px-5 grid min-[768px]:grid-cols-10 grid-cols-1 min-[768px]:gap-1 gap-2 bg-[#FFFDF6] items-center relative"
     >
       <div class="col-span-8 relative w-full h-[400px]">
         <div class="relative inline-block px-4 py-2">
@@ -139,9 +129,12 @@
           />
         </div>
       </div>
-      <div :class="['col-span-2 flex justify-center',
-      locale === 'ar' ? 'pr-10' : 'pl-10'
-      ]">
+      <div
+        :class="[
+          'col-span-2 flex justify-center',
+          locale === 'ar' ? 'pr-10' : 'pl-10',
+        ]"
+      >
         <img :src="phone2" alt="phone" class="w-full" />
       </div>
     </div>
@@ -149,32 +142,27 @@
   <section>
     <div
       id="aboutus"
-      class="w-full px-20 py-10 flex flex-col min-[768px]:flex-row justify-between items-center gap-5"
+      class="w-full min-[768px]:px-20 px-5 py-10 flex flex-col min-[768px]:flex-row justify-between items-center gap-5"
     >
-      <div class="flex flex-col gap-5 items-center">
-        <div class="">
-          <h3 class="text-center text-[#1F3E17] text-2xl font-bold mb-3">
-            {{ $t("sectiontheetitle") }}
-          </h3>
-          <p class="text-center text-[#1F3E17] text-[20px]">
-            {{ $t("sectionthreeparagraph1") }}<br />
-            {{ $t("sectionthreeparagraph2") }}<br />
-            {{ $t("sectionthreeparagraph3") }}
-          </p>
-        </div>
-        <div class="">
-          <img :src="employee2" alt="" />
-        </div>
+      <div class="flex flex-col gap-5 items-start ">
+        <h3 class=" text-[#1F3E17] text-2xl font-bold">
+          {{ $t("sectiontheetitle") }}
+        </h3>
+        <p class="text-[#1F3E17] text-[20px] min-[768px]:mb-5">
+          {{ $t("sectionthreeparagraph1") }}<br />
+          {{ $t("sectionthreeparagraph2") }}<br />
+          {{ $t("sectionthreeparagraph3") }}
+        </p>
         <div class="flex gap-4">
           <button
-            class="w-44 flex justify-center gap-2.5 max-[390px]:w-38 h-14 py-2 px-4 cursor-pointer text-sm text-[#015B5B] rounded-lg bg-[#F5F5F5]"
+            class="w-44 flex justify-center gap-2.5 max-[390px]:w-38 h-14 py-2 px-4 cursor-pointer text-sm text-white rounded-lg bg-[#58B242]"
           >
             <img
               :src="iconGooglePlay"
               class="w-8 h-8 mt-1"
               alt="goolgle play icon"
             />
-            <p class="text-[10px] text-[#58B242] text-start">
+            <p class="text-[10px] text-start">
               {{ $t("getApp") }}<br />
               <span class="text-base max-[390px]:text-[12px] font-bold"
                 >Google Play</span
@@ -182,10 +170,10 @@
             </p>
           </button>
           <button
-            class="w-44 flex justify-center gap-2 max-[390px]:w-38 h-14 py-2 text-sm cursor-pointer text-[#015B5B] rounded-lg bg-[#F5F5F5]"
+            class="w-44 flex justify-center gap-2 max-[390px]:w-38 h-14 py-2 text-sm cursor-pointer text-white rounded-lg bg-[#58B242]"
           >
             <img :src="iconAppstore" class="w-9 h-9" alt="App store icon" />
-            <p class="text-[10px] text-[#58B242] text-start">
+            <p class="text-[10px] text-start">
               {{ $t("getApp") }}<br />
               <span class="text-base max-[390px]:text-[12px] font-bold"
                 >App Store</span
@@ -195,11 +183,7 @@
         </div>
       </div>
       <div class="">
-        <img
-          :src="section3"
-          class="min-[768px]:w-[500px] min-[768px]:block hidden min-[768px]:h-[700px] w-full h-full"
-          alt=""
-        />
+        <img :src="employee2" alt="" />
       </div>
     </div>
   </section>
@@ -211,16 +195,16 @@
     </div>
     <div class="min-[768px]:w-3/5 text-[#1F3E17]">
       <div class="">
-        <h1 class="min-[768px]:text-4xl text-2xl font-bold mb-6">
+        <h1 class="min-[768px]:text-3xl text-2xl font-bold mb-6">
           {{ $t("whytired") }}
         </h1>
-        <p class="min-[768px]:text-base text-[10px] mb-8">
+        <p class="min-[768px]:text-base min-[768px]:w-118 text-[10px] mb-8">
           {{ $t("whytiredparagraph") }}
         </p>
       </div>
       <div class="w-full">
         <ul
-          class="list-disc list-inside min-[768px]:text-base text-xs flex flex-col gap-4"
+          class="list-disc list-inside min-[768px]:text-base text-xs flex flex-col gap-2"
         >
           <li class="flex items-center gap-2">
             <img
@@ -259,7 +243,7 @@
     </div>
   </section>
   <section
-    class="px-6 min-[768px]:px-25 py-10 scroll-mt-10 min-[768px]:bg-[#fefbf0] bg-white"
+    class="px-6 min-[768px]:px-25 py-10 scroll-mt-10 bg-white"
   >
     <div
       class="mx-auto text-xl font-medium py-10 w-full grid gap-x-4 gap-y-6 min-[768px]:grid-cols-4 [grid-template-areas:'four three two one'] grid-cols-2 [grid-template-areas:'two four''three one'] text-center"
@@ -287,7 +271,7 @@
     </div>
     <div
       id="register"
-      class="text-center py-1 pt-15 border-b-4 border-b-[#4C9939] mb-5 w-fit mx-auto"
+      class="text-center py-1 pt-15 border-b-4 border-b-[#58B242] mb-5 w-fit mx-auto"
     >
       <h1 class="text-4xl relative font-bold mb-2">
         {{ $t("contactwithus") }}
@@ -385,7 +369,7 @@
             {{ errors.inquiry }}
           </p>
           <button
-            class="mt-4 w-50 py-4 px-6 h-12 text-base font-bold text-white cursor-pointer rounded-lg bg-gradient-to-r from-[#4C9939] to-[#245A17]"
+            class="mt-4 w-50 py-3 px-6 flex justify-center items-center text-base font-bold text-white cursor-pointer rounded-lg bg-[#58B242]"
             type="submit"
           >
             {{ $t("send") }}
@@ -396,14 +380,11 @@
   </section>
 </template>
 <script setup>
-import products from "~/assets/img/products.svg";
-import productseng from "~/assets/img/products eng.svg";
-import employee from "~/assets/img/employee.svg";
-import employeeeng from "~/assets/img/employee eng.svg";
-import phone from "~/assets/img/Group.svg";
+import phone from "~/assets/img/section 1.svg";
 import phone2 from "~/assets/img/section 2.svg";
 import iconGooglePlay from "~/assets/icons/googleplay.svg";
 import iconAppstore from "~/assets/icons/appstore.svg";
+import iconAppstoreblack from "~/assets/icons/appstoreblack.png";
 import iconicecream from "~/assets/icons/icecream.svg";
 import iconbroccoli from "~/assets/icons/broccoli.svg";
 import iconmeat from "~/assets/icons/meat.svg";
@@ -414,14 +395,13 @@ import iconchees from "~/assets/icons/chees.svg";
 import iconchocolate from "~/assets/icons/Chocolate.svg";
 import iconapple from "~/assets/icons/apple.svg";
 import employee2 from "~/assets/img/employee 3.svg";
-import section3 from "~/assets/img/section 3.svg";
 import section4 from "~/assets/img/section4.svg";
 import iconRight from "~/assets/icons/rhight icon.svg";
 import icondownload from "~/assets/icons/download.svg";
 import iconusers from "~/assets/icons/users.svg";
-import iconhospital from "~/assets/icons/hospital.svg";
+import iconhospital from "~/assets/icons/shop.svg";
 import iconstar from "~/assets/icons/star.svg";
-import section5 from "~/assets/img/section 5.svg";
+import section5 from "~/assets/img/section 5.jpg";
 import iconprofile from "~/assets/icons/profile.svg";
 import iconsms from "~/assets/icons/sms.svg";
 import iconmessage from "~/assets/icons/message text.svg";

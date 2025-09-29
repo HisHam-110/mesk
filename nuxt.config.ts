@@ -23,6 +23,10 @@ export default defineNuxtConfig({
       title: "Mesk", // Default title for the app
       // Favicon setup (currently commented out)
       meta: [
+        {
+          property: "og:image",
+          content: "https://mesk.tharadtech.com/OG IMAGE.jpg",
+        },
         { charset: "utf-8" }, // Character encoding for the app
         {
           name: "viewport",
