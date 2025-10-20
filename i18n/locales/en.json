@@ -43,5 +43,7 @@
     "emailInvalid": "Invalid email",
     "inquiryRequired": "Inquiry is required",
     "formSuccess": "✅ Data is valid and submitted!"
-  }
+  },
+  "error": "Sorry, the page you are trying to access is not found!.",
+  "homePage": "Return to Home"
 }
