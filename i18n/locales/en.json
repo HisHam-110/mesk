@@ -45,5 +45,12 @@
     "formSuccess": "✅ Data is valid and submitted!"
   },
   "error": "Sorry, the page you are trying to access is not found!.",
-  "homePage": "Return to Home"
+  "homePage": "Return to Home",
+  "email_address": "example{'@'}gmail.com",
+  "phone": "Phone Number",
+  "phone_number": "05XXXXXXXX",
+  "whatsapp": "WhatsApp",
+  "whatsapp_number": "05XXXXXXXX",
+  "location": "Location",
+  "address": "Riyadh, Kingdom of Saudi Arabia"
 }

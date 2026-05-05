@@ -45,5 +45,12 @@
     "formSuccess": "✅ البيانات صحيحة وتم الإرسال!"
   },
   "error": "عذرًا، الصفحة التي تحاول الوصول إليها غير موجودة !.",
-  "homePage": "العودة إلى الرئيسية"
+  "homePage": "العودة إلى الرئيسية",
+  "email_address": "example{'@'}gmail.com",
+  "phone": "رقم الهاتف",
+  "phone_number": "05XXXXXXXX",
+  "whatsapp": "واتساب",
+  "whatsapp_number": "05XXXXXXXX",
+  "location": "الموقع",
+  "address": "الرياض,المملكة العربية السعودية"
 }
