@@ -16,15 +16,33 @@
       class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10"
     >
       <div class="lg:col-span-6 flex flex-col items-start gap-5 animate-fade-in-up">
-        <p class="text-[#A7F3D0] text-sm sm:text-base font-bold tracking-wide">
+        <p class="text-[#A7F3D0] text-sm sm:text-base font-semibold tracking-wide">
           {{ $t("enjoy") }}
         </p>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
-          "{{ $t("logo") }}"
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.35]">
+          <span class="relative inline-block text-[#FDE68A] font-extrabold">
+            {{ $t("logo") }}
+            <svg
+              class="absolute -bottom-1.5 inset-x-0 w-full h-2.5 text-[#FDE68A]/80"
+              viewBox="0 0 120 12"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 9C32 3 88 3 118 9"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="text-white/75 mx-2">—</span>
+          <span>{{ $t("heroTagline") }}</span>
         </h1>
 
-        <p class="text-white/90 text-base sm:text-lg leading-relaxed max-w-xl">
+        <p class="text-white/90 text-base sm:text-lg leading-8 max-w-lg font-normal">
           {{ $t("sectionparagraph") }}
         </p>
 
@@ -74,13 +92,7 @@
           class="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/15 blur-3xl animate-pulse-glow"
           aria-hidden="true"
         ></div>
-        <img
-          :src="phone"
-          fetchpriority="high"
-          decoding="async"
-          class="relative w-full max-w-[460px] h-auto object-contain transform-gpu drop-shadow-2xl animate-float-slow"
-          alt="Mesk mobile app preview"
-        />
+        <HeroPhoneCarousel class="relative z-10" />
       </div>
     </div>
 
@@ -475,7 +487,6 @@
 </template>
 
 <script setup>
-import phone from "~/assets/img/section 1.svg";
 import phone2 from "~/assets/img/section 2.svg";
 import iconGooglePlay from "~/assets/icons/googleplay.svg";
 import iconAppstore from "~/assets/icons/appstore.svg";
