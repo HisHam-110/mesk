@@ -52,5 +52,74 @@
   "whatsapp": "WhatsApp",
   "whatsapp_number": "05XXXXXXXX",
   "location": "Location",
-  "address": "Riyadh, Kingdom of Saudi Arabia"
+  "address": "Riyadh, Kingdom of Saudi Arabia",
+  "ratingSummary": "4.9 rating from 20,000+ shoppers",
+  "marquee": [
+    "Instant Price Comparison",
+    "Daily Market Deals",
+    "Fresh Fruits & Vegetables",
+    "Dairy & Bakery",
+    "Meat & Poultry",
+    "Drinks & Sweets",
+    "Fast Doorstep Delivery",
+    "Best Market Prices"
+  ],
+  "howItWorks": {
+    "title": "How Mesk Works in 3 Simple Steps",
+    "subtitle": "A smart shopping experience built to save your time and budget on every order",
+    "step1Title": "Pick Your Products",
+    "step1Desc": "Browse diverse market categories or search directly for what you need.",
+    "step2Title": "Compare Deals Smartly",
+    "step2Desc": "Mesk compares prices across nearby stores and highlights the best offer.",
+    "step3Title": "Order & Relax",
+    "step3Desc": "Place your order in one tap and get groceries delivered to your door."
+  },
+  "policyPage": {
+    "subtitle": "At Mesk, we are committed to protecting your personal data and privacy with the highest security standards.",
+    "updated": "Last updated: December 2026",
+    "sections": [
+      {
+        "title": "Information We Collect",
+        "body": "We collect only the essential information needed to provide price comparison and delivery services, such as your name, email, phone number, and delivery address with your consent."
+      },
+      {
+        "title": "How We Use Your Data",
+        "body": "Your data is used to personalize your shopping experience, show the best nearby offers, process orders accurately, and keep you updated on your order status."
+      },
+      {
+        "title": "Data Protection & Security",
+        "body": "We apply strict technical and organizational safeguards to protect your data against unauthorized access or disclosure, and we never sell your personal information to third parties."
+      },
+      {
+        "title": "Your Rights",
+        "body": "You have the right at any time to review, update, or request complete deletion of your account and personal data by contacting our support team."
+      }
+    ]
+  },
+  "termsPage": {
+    "subtitle": "Please read the following terms and conditions carefully before using the Mesk application and its services.",
+    "updated": "Last updated: December 2026",
+    "sections": [
+      {
+        "title": "Registration & Account Accuracy",
+        "body": "You must provide accurate and up-to-date information when registering and maintain the confidentiality of your account credentials. You are responsible for all activities under your account."
+      },
+      {
+        "title": "Payments & Financial Transactions",
+        "body": "All payment and refund processes follow the policies established in the app and with participating stores, and users agree to complete payments through the selected method."
+      },
+      {
+        "title": "Content & Acceptable Conduct",
+        "body": "Publishing inappropriate, unlawful, or misleading content is strictly prohibited. All users are expected to interact respectfully and honestly."
+      },
+      {
+        "title": "Ratings & Reviews",
+        "body": "We encourage constructive reviews that help other shoppers make better decisions. Abusive, spam, or unjustified reviews are not permitted."
+      },
+      {
+        "title": "Schedules & Service Quality",
+        "body": "Participating stores and service providers are expected to adhere to delivery schedules and fulfill orders efficiently. Any issues can be reported directly to customer support."
+      }
+    ]
+  }
 }

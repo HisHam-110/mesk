@@ -1,138 +1,244 @@
 <template>
-      <header>
+  <header>
     <nav
-      class="fixed top-0 w-full z-10 flex justify-between items-center px-5 min-[768px]:px-24 min-[768px]:py-4 py-5 bg-white"
+      :class="[
+        'fixed top-0 inset-x-0 z-30 transition-all duration-300',
+        isScrolled
+          ? 'bg-white/90 backdrop-blur-md shadow-md py-3'
+          : 'bg-white/95 backdrop-blur-sm shadow-xs py-3.5',
+      ]"
     >
-      <button
-        class="block min-[768px]:hidden order-1 lg:order-2 transition-transform duration-300"
-        :class="locale === 'ar' ? 'rotate-0' : 'rotate-180'"
-        @click="isOpen = !isOpen"
-      >
-        <img :src="toggle" alt="toggle menu" />
-      </button>
+      <!-- Top Scroll Progress Bar -->
       <div
-        class="flex items-end min-[768px]:items-start min-[768px]:w-1/3 order-2 min-[768px]:order-1 justify-end min-[768px]:justify-start"
+        class="absolute top-0 inset-x-0 h-[3px] bg-transparent pointer-events-none"
+        aria-hidden="true"
       >
-        <div class="flex flex-col items-center">
-          <NuxtLink :to="localePath('/')" @click="isOpen = false">
-            <h1 class="text-3xl text-[#58B242] font-extrabold">
-              {{ $t("logo") }}
-            </h1>
-          </NuxtLink>
-          <p class="text-xs text-[#B9B9B9] font-medium">{{ $t("enjoy") }}</p>
-        </div>
+        <div
+          class="h-full bg-gradient-to-r from-[#58B242] via-[#86EFAC] to-[#245A17] transition-[width] duration-150 ease-out"
+          :style="{ width: `${scrollProgress}%` }"
+        ></div>
       </div>
-      <ul
-        class="hidden min-[768px]:flex text-base font-bold gap-4 min-[768px]:w-1/3 order-3"
-      >
-        <li :class="route.hash === '' ? 'fontgreen' : 'fontgray'">
-          <NuxtLink :to="localePath('/')">{{ $t("home") }}</NuxtLink>
-        </li>
-        <li :class="route.hash === '#categories' ? 'fontgreen' : 'fontgray'">
-          <NuxtLink :to="localePath('/') + '#categories'">{{
-            $t("categories")
-          }}</NuxtLink>
-        </li>
-        <li :class="route.hash === '#aboutus' ? 'fontgreen' : 'fontgray'">
-          <NuxtLink :to="localePath('/') + '#aboutus'">{{
-            $t("about")
-          }}</NuxtLink>
-        </li>
-        <li :class="route.hash === '#register' ? 'fontgreen' : 'fontgray'">
-          <NuxtLink :to="localePath('/') + '#register'">{{
-            $t("register")
-          }}</NuxtLink>
-        </li>
-      </ul>
       <div
-        class="hidden min-[768px]:w-1/3 min-[768px]:flex min-[768px]:gap-3 min-[768px]:justify-end order-4"
+        class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4"
       >
+        <!-- Mobile Menu Toggle -->
         <button
-          @click="toggleLocale"
-          class="flex items-center cursor-pointer flex-row-reverse focus:outline-none"
+          class="flex min-[768px]:hidden items-center justify-center w-10 h-10 rounded-xl border border-gray-200 hover:border-[#58B242] transition-all duration-300 cursor-pointer"
+          :class="locale === 'ar' ? 'rotate-0' : 'rotate-180'"
+          aria-label="Toggle navigation menu"
+          @click="isOpen = !isOpen"
         >
-          <img
-            :src="locale === 'ar' ? englishFlag : saudiFlag"
-            class="p-2"
-            alt="language flag"
-          />
+          <img :src="toggle" class="w-5 h-5 object-contain" alt="toggle menu" />
         </button>
-        <NuxtLink
-          :to="localePath('/') + '#register'" 
-          class="w-28 min-[768px]:w-35 py-2 px-4 text-sm h-12 flex items-center justify-center text-white cursor-pointer rounded-lg bg-gradient-to-r from-[#4C9939] to-[#245A17]"
-        >
-          {{ $t("contact") }}
-        </NuxtLink>
-      </div>
-      <div
-        v-if="isOpen"
-        class="absolute top-full left-0 w-full bg-[#FFFCF6] shadow-lg flex flex-col items-center gap-4 py-6 lg:hidden z-50"
-      >
-        <ul class="flex flex-col gap-4 text-base font-bold">
-          <li :class="route.hash === '' ? 'fontgreen' : 'fontgray'">
-            <NuxtLink :to="localePath('/')" @click="isOpen = false"
-              >{{ $t("home") }}
+
+        <!-- Logo -->
+        <div class="flex items-center">
+          <MeskLogo @click="isOpen = false" />
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="hidden min-[768px]:flex items-center gap-2 lg:gap-4 text-sm lg:text-base font-bold">
+          <li>
+            <NuxtLink
+              :to="localePath('/')"
+              :class="[
+                'px-3.5 py-2 rounded-full transition-all duration-200',
+                route.hash === ''
+                  ? 'text-[#58B242] bg-[#58B242]/10'
+                  : 'text-[#6B7280] hover:text-[#58B242] hover:bg-[#58B242]/5',
+              ]"
+            >
+              {{ $t("home") }}
             </NuxtLink>
           </li>
-          <li :class="route.hash === '#categories' ? 'fontgreen' : 'fontgray'">
+          <li>
             <NuxtLink
               :to="localePath('/') + '#categories'"
-              @click="isOpen = false"
-              >{{ $t("categories") }}
+              :class="[
+                'px-3.5 py-2 rounded-full transition-all duration-200',
+                route.hash === '#categories'
+                  ? 'text-[#58B242] bg-[#58B242]/10'
+                  : 'text-[#6B7280] hover:text-[#58B242] hover:bg-[#58B242]/5',
+              ]"
+            >
+              {{ $t("categories") }}
             </NuxtLink>
           </li>
-          <li :class="route.hash === '#aboutus' ? 'fontgreen' : 'fontgray'">
-            <NuxtLink :to="localePath('/') + '#aboutus'" @click="isOpen = false"
-              >{{ $t("about") }}
+          <li>
+            <NuxtLink
+              :to="localePath('/') + '#aboutus'"
+              :class="[
+                'px-3.5 py-2 rounded-full transition-all duration-200',
+                route.hash === '#aboutus'
+                  ? 'text-[#58B242] bg-[#58B242]/10'
+                  : 'text-[#6B7280] hover:text-[#58B242] hover:bg-[#58B242]/5',
+              ]"
+            >
+              {{ $t("about") }}
             </NuxtLink>
           </li>
-          <li :class="route.hash === '#register' ? 'fontgreen' : 'fontgray'">
+          <li>
             <NuxtLink
               :to="localePath('/') + '#register'"
-              @click="isOpen = false"
+              :class="[
+                'px-3.5 py-2 rounded-full transition-all duration-200',
+                route.hash === '#register'
+                  ? 'text-[#58B242] bg-[#58B242]/10'
+                  : 'text-[#6B7280] hover:text-[#58B242] hover:bg-[#58B242]/5',
+              ]"
             >
-              {{ $t("register") }}</NuxtLink
-            >
+              {{ $t("register") }}
+            </NuxtLink>
           </li>
         </ul>
-        <div class="flex flex-col items-center gap-4 mt-4">
+
+        <!-- Desktop Actions -->
+        <div class="hidden min-[768px]:flex items-center gap-3">
           <button
             @click="toggleLocale"
-            class="flex items-center cursor-pointer focus:outline-none"
+            class="inline-flex items-center gap-2 h-11 px-3.5 rounded-xl border border-gray-200 bg-gray-50/70 hover:bg-white hover:border-[#58B242]/50 text-xs font-bold text-[#1F3E17] cursor-pointer transition-all duration-200 focus:outline-none"
+            :aria-label="locale === 'ar' ? 'Switch to English' : 'التبديل للعربية'"
           >
             <img
               :src="locale === 'ar' ? englishFlag : saudiFlag"
-              class="p-2"
+              class="w-5 h-5 rounded-full object-cover"
               alt="language flag"
             />
+            <span>{{ locale === 'ar' ? 'EN' : 'عربي' }}</span>
           </button>
           <NuxtLink
             :to="localePath('/') + '#register'"
-            @click="isOpen = false"
-            class="w-28 min-[768px]:w-35 py-2 px-4 text-sm h-12 flex items-center justify-center text-white cursor-pointer rounded-lg bg-gradient-to-r from-[#4C9939] to-[#245A17]"
+            class="btn-shine h-11 px-6 text-sm font-bold flex items-center justify-center text-white cursor-pointer rounded-xl bg-gradient-to-r from-[#4C9939] to-[#245A17] shadow-sm shadow-[#4C9939]/25 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 active:scale-95"
           >
             {{ $t("contact") }}
           </NuxtLink>
         </div>
       </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 -translate-y-2"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-2"
+      >
+        <div
+          v-if="isOpen"
+          class="absolute top-full inset-x-0 bg-[#FFFCF6] border-t border-gray-100 shadow-xl flex flex-col items-center gap-4 py-6 min-[768px]:hidden z-50"
+        >
+          <ul class="flex flex-col items-center gap-2 text-base font-bold w-full px-6">
+            <li class="w-full text-center">
+              <NuxtLink
+                :to="localePath('/')"
+                @click="isOpen = false"
+                :class="[
+                  'block py-2.5 rounded-xl transition-colors',
+                  route.hash === '' ? 'text-[#58B242] bg-[#58B242]/10' : 'text-[#6B7280]',
+                ]"
+              >
+                {{ $t("home") }}
+              </NuxtLink>
+            </li>
+            <li class="w-full text-center">
+              <NuxtLink
+                :to="localePath('/') + '#categories'"
+                @click="isOpen = false"
+                :class="[
+                  'block py-2.5 rounded-xl transition-colors',
+                  route.hash === '#categories' ? 'text-[#58B242] bg-[#58B242]/10' : 'text-[#6B7280]',
+                ]"
+              >
+                {{ $t("categories") }}
+              </NuxtLink>
+            </li>
+            <li class="w-full text-center">
+              <NuxtLink
+                :to="localePath('/') + '#aboutus'"
+                @click="isOpen = false"
+                :class="[
+                  'block py-2.5 rounded-xl transition-colors',
+                  route.hash === '#aboutus' ? 'text-[#58B242] bg-[#58B242]/10' : 'text-[#6B7280]',
+                ]"
+              >
+                {{ $t("about") }}
+              </NuxtLink>
+            </li>
+            <li class="w-full text-center">
+              <NuxtLink
+                :to="localePath('/') + '#register'"
+                @click="isOpen = false"
+                :class="[
+                  'block py-2.5 rounded-xl transition-colors',
+                  route.hash === '#register' ? 'text-[#58B242] bg-[#58B242]/10' : 'text-[#6B7280]',
+                ]"
+              >
+                {{ $t("register") }}
+              </NuxtLink>
+            </li>
+          </ul>
+          <div class="flex items-center gap-3 mt-2">
+            <button
+              @click="toggleLocale"
+              class="inline-flex items-center gap-2 h-11 px-4 rounded-xl border border-gray-200 bg-white text-xs font-bold text-[#1F3E17] cursor-pointer focus:outline-none"
+            >
+              <img
+                :src="locale === 'ar' ? englishFlag : saudiFlag"
+                class="w-5 h-5 rounded-full object-cover"
+                alt="language flag"
+              />
+              <span>{{ locale === 'ar' ? 'EN' : 'عربي' }}</span>
+            </button>
+            <NuxtLink
+              :to="localePath('/') + '#register'"
+              @click="isOpen = false"
+              class="btn-shine h-11 px-6 text-sm font-bold flex items-center justify-center text-white cursor-pointer rounded-xl bg-gradient-to-r from-[#4C9939] to-[#245A17]"
+            >
+              {{ $t("contact") }}
+            </NuxtLink>
+          </div>
+        </div>
+      </Transition>
     </nav>
   </header>
 </template>
+
 <script setup>
 import toggle from "~/assets/icons/toggle.svg";
 import saudiFlag from "~/assets/icons/saudiflag.svg";
 import englishFlag from "~/assets/icons/usa.svg";
 import { useI18n } from "vue-i18n";
-import { ref } from "vue";
+import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import { useLocalePath } from "#i18n";
 import { useRoute } from "vue-router";
+
 const isOpen = ref(false);
+const isScrolled = ref(false);
+const scrollProgress = ref(0);
 const route = useRoute();
 const localePath = useLocalePath();
 const { locale, setLocale } = useI18n();
+
 const toggleLocale = () => {
   setLocale(locale.value === "en" ? "ar" : "en");
 };
+
+const handleScroll = () => {
+  isScrolled.value = window.scrollY > 20;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress.value = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+};
+
+onMounted(() => {
+  handleScroll();
+  window.addEventListener("scroll", handleScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", handleScroll);
+});
+
 watch(locale, (newLocale) => {
   useHead({
     htmlAttrs: {
@@ -141,6 +247,7 @@ watch(locale, (newLocale) => {
     },
   });
 });
+
 useHead({
   htmlAttrs: {
     lang: locale.value,
@@ -148,12 +255,3 @@ useHead({
   },
 });
 </script>
-<style>
-
-.fontgreen {
-  color: #58b242;
-}
-.fontgray {
-  color: #b9b9b9;
-}
-</style>

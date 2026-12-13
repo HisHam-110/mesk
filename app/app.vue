@@ -4,6 +4,7 @@
     <NuxtPage />
   </main>
   <Footer />
+  <FloatingActions />
 </template>
 <script setup></script>
 <style>

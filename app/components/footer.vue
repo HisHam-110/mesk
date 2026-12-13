@@ -1,122 +1,121 @@
 <template>
-      <footer class="bg-gradient-to-b from-[#4C9939] to-[#245A17]">
-    <div class="min-[786px]:w-full justify-center flex flex-col items-center">
-      <div
-        class="flex flex-col items-center justify-center border-b border-b-white min-[786px]:w-10/12 py-10 text-center"
-      >
-        <h1 class="text-white text-2xl font-bold mb-4">
+  <footer class="bg-gradient-to-b from-[#4C9939] to-[#245A17] text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Top Download CTA Block -->
+      <div class="flex flex-col items-center justify-center border-b border-white/20 py-12 text-center gap-6">
+        <h2 class="text-white text-2xl sm:text-3xl font-bold">
           {{ $t("downloadApp") }}
-        </h1>
-        <div class="flex justify-center min-[390px]:gap-4 gap-2 mb-4">
+        </h2>
+
+        <div class="flex flex-wrap justify-center gap-4">
           <button
-            class="w-44 flex justify-center gap-2.5 max-[390px]:w-38 h-14 py-2 px-4 cursor-pointer text-sm text-[#1F3E17] rounded-lg bg-white"
+            class="btn-shine min-w-[175px] h-14 px-5 py-2.5 flex items-center justify-center gap-3 cursor-pointer text-[#1F3E17] rounded-xl bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95"
           >
             <img
               :src="iconGooglePlay"
-              class="w-8 h-8 mt-1"
-              alt="goolgle play icon"
+              class="w-7 h-7 object-contain shrink-0"
+              alt="Google Play icon"
             />
-            <p class="text-[10px] text-start">
-              {{ $t("getApp") }}<br />
-              <span class="text-base max-[390px]:text-[12px] font-bold"
-                >Google Play</span
-              >
-            </p>
+            <div class="text-start leading-tight">
+              <span class="block text-[10px] text-[#4C9939] font-medium">
+                {{ $t("getApp") }}
+              </span>
+              <span class="block text-base font-bold text-[#1F3E17]">
+                Google Play
+              </span>
+            </div>
           </button>
+
           <button
-            class="w-44 flex justify-center gap-2 max-[390px]:w-38 h-14 py-2 text-sm cursor-pointer text-[#1F3E17] rounded-lg bg-white"
+            class="btn-shine min-w-[175px] h-14 px-5 py-2.5 flex items-center justify-center gap-3 cursor-pointer text-[#1F3E17] rounded-xl bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl active:scale-95"
           >
-            <img :src="iconAppstoreblack" class="w-8 h-8" alt="App store icon" />
-            <p class="text-[10px] text-start">
-              {{ $t("getApp") }}<br />
-              <span class="text-base max-[390px]:text-[12px] font-bold"
-                >App Store</span
-              >
-            </p>
+            <img
+              :src="iconAppstoreblack"
+              class="w-7 h-7 object-contain shrink-0"
+              alt="App Store icon"
+            />
+            <div class="text-start leading-tight">
+              <span class="block text-[10px] text-[#4C9939] font-medium">
+                {{ $t("getApp") }}
+              </span>
+              <span class="block text-base font-bold text-[#1F3E17]">
+                App Store
+              </span>
+            </div>
           </button>
         </div>
-        <p class="text-white text-lg font-bold">
+
+        <p class="text-white/90 text-sm sm:text-base font-medium">
           {{ $t("developedBy") }}
           <a
             href="https://tharadtech.com/"
             target="_blank"
-            class="text-[#F5F5F5] font-medium underline"
+            rel="noopener noreferrer"
+            class="text-white font-bold underline underline-offset-4 hover:text-white/80 transition-colors"
           >
-            {{ $t("tharad") }}</a
-          >
+            {{ $t("tharad") }}
+          </a>
         </p>
-        <div
-          class="py-2 font-medium text-white min-[768px]:hidden flex items-center justify-center"
-        >
-          <span class="mx-1 max-[390px]:text-sm"
-            ><NuxtLink
-              @click="isOpen = false"
-              :to="localePath('/layout/usagePolicy')"
-              >{{ $t("policy") }}</NuxtLink
-            ></span
-          >
-          <span class="mx-1 max-[390px]:text-sm"
-            ><NuxtLink
-              @click="isOpen = false"
-              :to="localePath('/layout/termsConditions')"
-              >{{ $t("terms") }}</NuxtLink
-            ></span
-          >
-        </div>
       </div>
-      <div class="flex justify-around items-center w-full pt-4 pb-10">
-        <div class="flex flex-col items-center">
-          <NuxtLink :to="localePath('/')">
-            <h1 class="text-3xl text-white font-extrabold">
-              {{ $t("logo") }}
-            </h1>
-          </NuxtLink>
-          <p class="text-xs text-white font-medium">{{ $t("enjoy") }}</p>
-        </div>
-        <ul
-          :class="[
-            'text-base font-medium text-white min-[768px]:flex min-[768px]:items-center min-[768px]:justify-center gap-3 hidden',
-            locale === 'ar' ? 'pr-6' : 'pl-6',
-          ]"
-        >
+
+      <!-- Bottom Bar -->
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 py-8">
+        <MeskLogo variant="white" />
+
+        <ul class="flex flex-wrap items-center justify-center gap-6 text-sm sm:text-base font-medium text-white/90">
           <li>
-            <NuxtLink :to="localePath('/layout/usagePolicy')">{{
-              $t("policy")
-            }}</NuxtLink>
+            <NuxtLink
+              :to="localePath('/layout/usagePolicy')"
+              class="hover:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              {{ $t("policy") }}
+            </NuxtLink>
           </li>
           <li>
-            <NuxtLink :to="localePath('/layout/termsConditions')">{{
-              $t("terms")
-            }}</NuxtLink>
+            <NuxtLink
+              :to="localePath('/layout/termsConditions')"
+              class="hover:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              {{ $t("terms") }}
+            </NuxtLink>
           </li>
         </ul>
-        <ul class="flex gap-2">
-          <li
-            class="cursor-pointer w-10 h-10 flex items-center justify-center border rounded-full border-white"
-          >
-            <NuxtLink :to="localePath('/')">
-              <img :src="iconWhatsapp" alt="icon whatsapp" />
+
+        <ul class="flex items-center gap-3">
+          <li>
+            <NuxtLink
+              :to="localePath('/')"
+              aria-label="WhatsApp"
+              class="w-10 h-10 flex items-center justify-center rounded-full border border-white/40 bg-white/5 transition-all duration-300 hover:scale-110 hover:bg-white/20 hover:border-white"
+            >
+              <img :src="iconWhatsapp" class="w-4 h-4 object-contain" alt="icon whatsapp" />
             </NuxtLink>
           </li>
-          <li
-            class="cursor-pointer w-10 h-10 flex items-center justify-center border rounded-full border-white"
-          >
-            <NuxtLink :to="localePath('/')">
-              <img :src="iconFacebook" alt="icon facebook" />
+          <li>
+            <NuxtLink
+              :to="localePath('/')"
+              aria-label="Facebook"
+              class="w-10 h-10 flex items-center justify-center rounded-full border border-white/40 bg-white/5 transition-all duration-300 hover:scale-110 hover:bg-white/20 hover:border-white"
+            >
+              <img :src="iconFacebook" class="w-4 h-4 object-contain" alt="icon facebook" />
             </NuxtLink>
           </li>
-          <li
-            class="cursor-pointer w-10 h-10 flex items-center justify-center border rounded-full border-white"
-          >
-            <NuxtLink :to="localePath('/')">
-              <img :src="iconInstagram" alt="icon instagram" />
+          <li>
+            <NuxtLink
+              :to="localePath('/')"
+              aria-label="Instagram"
+              class="w-10 h-10 flex items-center justify-center rounded-full border border-white/40 bg-white/5 transition-all duration-300 hover:scale-110 hover:bg-white/20 hover:border-white"
+            >
+              <img :src="iconInstagram" class="w-4 h-4 object-contain" alt="icon instagram" />
             </NuxtLink>
           </li>
-          <li
-            class="cursor-pointer w-10 h-10 flex items-center justify-center border rounded-full border-white"
-          >
-            <NuxtLink :to="localePath('/')">
-              <img :src="iconX" alt="icon x" />
+          <li>
+            <NuxtLink
+              :to="localePath('/')"
+              aria-label="X"
+              class="w-10 h-10 flex items-center justify-center rounded-full border border-white/40 bg-white/5 transition-all duration-300 hover:scale-110 hover:bg-white/20 hover:border-white"
+            >
+              <img :src="iconX" class="w-4 h-4 object-contain" alt="icon x" />
             </NuxtLink>
           </li>
         </ul>
@@ -124,21 +123,15 @@
     </div>
   </footer>
 </template>
+
 <script setup>
 import iconGooglePlay from "~/assets/icons/googleplay.svg";
 import iconAppstoreblack from "~/assets/icons/appstoreblack.png";
-
 import iconWhatsapp from "~/assets/icons/whatsapp.svg";
 import iconFacebook from "~/assets/icons/facebook.svg";
 import iconInstagram from "~/assets/icons/instagram.svg";
 import iconX from "~/assets/icons/x.svg";
-import { useI18n } from "vue-i18n";
-import { ref } from "vue";
 import { useLocalePath } from "#i18n";
-import { useRoute } from "vue-router";
-const isOpen = ref(false);
+
 const localePath = useLocalePath();
-const { locale, setLocale } = useI18n();
 </script>
-<style>
-</style>
